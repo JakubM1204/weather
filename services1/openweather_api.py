@@ -1,11 +1,12 @@
 import requests
 from datetime import datetime
 from common.tools import kelvin_to_celsius
+from config import Config
 
+def get_weather():
 
-def get_weather(city):
-
-    API_KEY = "0b3ec0d8913083cd854d3c0719975d51" # Nie powinien być na widoku!
+    API_KEY = Config.API_KEY
+    city = Config.API_CITY
 
     url = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}"
 
